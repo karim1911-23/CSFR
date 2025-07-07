@@ -1,38 +1,27 @@
-.App {
-  text-align: center;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.scroll-container::-webkit-scrollbar {
+  width: 3px; /* Largeur de la scrollbar */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.scroll-container::-webkit-scrollbar-track {
+  background: #f1f1f1; /* Couleur de fond de la track */
+  border-radius: 3px; /* Coins arrondis */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.scroll-container::-webkit-scrollbar-thumb {
+  background: #166d7b; /* Couleur du thumb */
+  border-radius: 3px; /* Coins arrondis */
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #555; /* Couleur du thumb au survol */
 }
 
-.App-link {
-  color: #61dafb;
-}
+.btnLogin:hover{
+  background: linear-gradient(to right, #d95050, #732d2d);
+  color:"black"
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
