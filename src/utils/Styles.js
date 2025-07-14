@@ -129,3 +129,16 @@ export const buttonStyle = {
   width: "48%", // Chaque bouton prend 48% de la largeur du conteneur
   marginRight: "15px", // Espace entre les boutons
 };
+
+
+export const styleInputProfile = {
+  width: "90%",
+  margin: "auto",
+  marginLeft:"22px",
+  marginTop:"30px",
+  outline: "none",
+  border: "1px solid #7d8787",
+  borderRadius:"4px",
+  height:"43px",
+  padding:"10px"
+};

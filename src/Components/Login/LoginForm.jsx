@@ -7,6 +7,7 @@ import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 
 import { useNavigate } from "react-router-dom";
 import Alert from "@mui/material/Alert";
+import { LoginService } from "../../Services/LoginService";
 
 export default function LoginForm() {
   const [show, setShow] = useState(true);
@@ -26,16 +27,24 @@ export default function LoginForm() {
     }
   }, [validInput]);
 
-  function login() {
-    if (form.email === "karim" && form.password === "1234") {
+  async function login() {
+    const res = await LoginService.login(form);
+    if (res.statusCode === 200) {
+      sessionStorage.setItem("token", res.token);
+      sessionStorage.setItem("username", res.fullName);
+      sessionStorage.setItem("email", res.userAuth);
+      sessionStorage.setItem("name", res.name);
+
+      console.log(res);
       navigate("/cs/dashboard");
     } else {
       setvalidInput(true);
       setTimeout(() => {
-        setAfficher(false); // Masque le composant après 2 secondes
+        setAfficher(false);
       }, 2000);
     }
-    setAfficher(true)
+
+    setAfficher(true);
   }
 
   return (
@@ -72,6 +81,7 @@ export default function LoginForm() {
               }}
               placeholder="Login"
               value={form.email}
+              type="email"
               onChange={(e) => setForm({ ...form, email: e.target.value })}
             />
             <div
@@ -183,7 +193,7 @@ export default function LoginForm() {
               }}
             >
               <button
-                onClick={login}
+                onClick={() => login()}
                 className="btnLogin"
                 style={{
                   backgroundColor: "red",
@@ -194,7 +204,6 @@ export default function LoginForm() {
                   background: "linear-gradient(to right, #732d2d, #d95050)",
                   cursor: !borderStat ? "not-allowed" : "pointer",
                   opacity: !borderStat ? "0.7" : "1",
-                  
                 }}
                 disabled={!borderStat}
               >

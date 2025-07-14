@@ -58,19 +58,19 @@ export default function ManagementProfile({ profil, setProfil }) {
   }
 
   return (
-    <Modal open={profil} onClose={profil}>
+    <Modal open={profil} onClose={()=>setProfil(false)}>
       <Card
         sx={{ minWidth: 240 }}
         style={{
           position: "absolute",
-          right: "340px",
-          top: profil ? "54px" : "-500px",
+          right: "310px",
+          top: profil ? "46px" : "-500px",
           border: `1px solid ${styles.borderColor}`,
           zIndex: 1000,
           background: styles.backgroundColor,
           color: styles.color,
-          width: "650px",
-          height: "450px",
+          width: "700px",
+          height: "540px",
           boxShadow: "0 0 20px rgba(0, 0, 0, 0.8)",
         }}
       >
@@ -99,7 +99,7 @@ export default function ManagementProfile({ profil, setProfil }) {
               <CloseIcon />
             </div>
           </div>
-          <div style={{ width: "100%",border:"1px solid black" }}>
+          <div style={{ width: "100%", borderRadius: 0 }}>
             <ToggleButtonGroup
               value={alignment}
               exclusive
@@ -107,24 +107,54 @@ export default function ManagementProfile({ profil, setProfil }) {
               aria-label="text alignment"
             >
               <ToggleButton
-                style={{ width: "307px", height: "40px" }}
+                style={{
+                  width: "330px",
+                  height: "40px",
+                  borderRadius: 0,
+                  backgroundColor:
+                    alignment === "profile" ? "#067a7c" : "#cecece",
+                  color: "white",
+                  transition: "all 0.3s ease",
+                  border: "none",
+                }}
                 value="profile"
                 aria-label="left aligned"
               >
                 Profle
               </ToggleButton>
               <ToggleButton
-                style={{ width: "310px", height: "40px" }}
+                style={{
+                  width: "337px",
+                  height: "40px",
+                  borderRadius: 0,
+                  backgroundColor:
+                    alignment === "parametre" ? "#067a7c" : "#cecece",
+                  color: "white",
+                  transition: "all 0.3s ease",
+                  border: "none",
+                }}
                 value="parametre"
                 aria-label="centered"
               >
                 Parametre
               </ToggleButton>
             </ToggleButtonGroup>
-          <div style={{ width: "100%",border:"1px solid black",backgroundColor:"white"}}>
-            {alignment === "profile" && <Profile/> }
-            {alignment === "parametre" && <Setting/>}
-          </div>
+            <div
+              style={{
+                width: "100%",
+              }}
+            >
+              {alignment === "profile" && <Profile />}
+              <div
+                style={{
+                  width: "100%",
+                  backgroundColor: "white",
+                }}
+              >
+                {" "}
+                {alignment === "parametre" && <Setting />}
+              </div>
+            </div>
           </div>
         </CardContent>
       </Card>

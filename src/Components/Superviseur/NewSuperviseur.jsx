@@ -3,9 +3,13 @@ import SaveIcon from "@mui/icons-material/Save";
 import CloseIcon from "@mui/icons-material/Close";
 import { useSuperviseur } from "../../Contexts/SuperviseurContext";
 import { inputStyle } from "../../utils/Styles";
+import { useState } from "react";
+import Select from "react-select";
+
 export default function NewSuperviseur() {
   const { openAdd, setOpenAdd } = useSuperviseur();
-
+  const [selectedFilieres, setSelectedFilieres] = useState([]);
+  const [fillieres, setFillieres] = useState([]);
   return (
     <div style={{ width: "100%", height: "100%" }}>
       <div
@@ -89,14 +93,51 @@ export default function NewSuperviseur() {
             justifyContent: "space-around",
           }}
         >
-          <div style={{ width: "40%" }}>
+          <div style={{ width: "40%", marginBottom: "30px" }}>
             <p className="mb-2">Client</p>
-            <input style={inputStyle} type="text" required />
+            <select
+              style={{
+                width: "100%",
+                border: "1px solid #adadad",
+                padding:"10px",
+                borderRadius:"5px",
+                height: "47px",
+                fontSize:"18px"
+              }}
+            >
+              <option>1</option>
+              <option>1</option>
+              <option>1</option>
+              <option>1</option>
+            </select>
           </div>
-          <div style={{ width: "40%" }}>
+          <div style={{ width: "40%", marginBottom: "30px" }}>
             <p className="mb-2">Vehicule</p>
-
-            <input style={inputStyle} type="text" required />
+            <Select
+              value={selectedFilieres}
+              onChange={(options) => setSelectedFilieres(options || [])}
+              options={fillieres}
+              isMulti // si c'est multi-sélection
+              styles={{
+                control: (provided) => ({
+                  ...provided,
+                  minHeight: "50px", // hauteur minimum
+                  height: "50px", // hauteur fixe
+                }),
+                valueContainer: (provided) => ({
+                  ...provided,
+                  height: "50px",
+                }),
+                input: (provided) => ({
+                  ...provided,
+                  margin: "0px",
+                }),
+                indicatorsContainer: (provided) => ({
+                  ...provided,
+                  height: "50px",
+                }),
+              }}
+            />{" "}
           </div>{" "}
         </div>
       </div>

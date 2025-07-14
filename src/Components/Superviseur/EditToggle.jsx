@@ -1,11 +1,15 @@
-import React from "react";
+import React, { useState } from "react";
 import SaveIcon from "@mui/icons-material/Save";
 import CloseIcon from "@mui/icons-material/Close";
 import { useSuperviseur } from "../../Contexts/SuperviseurContext";
 import { inputStyle } from "../../utils/Styles";
+import Select from "react-select";
+import makeAnimated from "react-select/animated";
+
 export default function EditToggle() {
   const { seteditSuperviseur, editSuperviseur } = useSuperviseur();
-
+  const [selectedFilieres, setSelectedFilieres] = useState([]);
+  const [fillieres, setFillieres] = useState([]);
   return (
     <div>
       <div
@@ -51,14 +55,62 @@ export default function EditToggle() {
           justifyContent: "space-around",
         }}
       >
-        <div style={{ width: "40%" }}>
+        <div style={{ width: "40%", marginBottom: "20px" }}>
           <p className="mb-2">Client</p>
-          <input style={inputStyle} type="text" required />
+          <Select
+            value={selectedFilieres}
+            onChange={(options) => setSelectedFilieres(options || [])}
+            options={fillieres}
+            isMulti // si c'est multi-sélection
+            styles={{
+              control: (provided) => ({
+                ...provided,
+                minHeight: "50px", // hauteur minimum
+                height: "50px", // hauteur fixe
+              }),
+              valueContainer: (provided) => ({
+                ...provided,
+                height: "50px",
+              }),
+              input: (provided) => ({
+                ...provided,
+                margin: "0px",
+              }),
+              indicatorsContainer: (provided) => ({
+                ...provided,
+                height: "50px",
+              }),
+            }}
+          />{" "}
         </div>
-        <div style={{ width: "40%" }}>
+        <div style={{ width: "40%", marginBottom: "20px" }}>
           <p className="mb-2">Vehicule</p>
 
-          <input style={inputStyle} type="text" required />
+          <Select
+            value={selectedFilieres}
+            onChange={(options) => setSelectedFilieres(options || [])}
+            options={fillieres}
+            isMulti // si c'est multi-sélection
+            styles={{
+              control: (provided) => ({
+                ...provided,
+                minHeight: "50px", // hauteur minimum
+                height: "50px", // hauteur fixe
+              }),
+              valueContainer: (provided) => ({
+                ...provided,
+                height: "50px",
+              }),
+              input: (provided) => ({
+                ...provided,
+                margin: "0px",
+              }),
+              indicatorsContainer: (provided) => ({
+                ...provided,
+                height: "50px",
+              }),
+            }}
+          />
         </div>{" "}
       </div>
       <div

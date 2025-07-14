@@ -7,6 +7,7 @@ import TableSuperviseur from "../Components/Superviseur/TableSuperviseur";
 import { styleAddSuper } from "../utils/Styles";
 import { useSuperviseur } from "../Contexts/SuperviseurContext";
 import SuperviseurModal from "../Components/Superviseur/SuperviseurModal";
+import { Link } from "react-router-dom";
 
 export default function Superviseur() {
   const { openAdd, setOpenAdd } = useSuperviseur();
@@ -41,11 +42,11 @@ export default function Superviseur() {
               fontSize: "37px",
               marginLeft: "30px",
               marginRight: "20px",
-              marginTop: "15px",
+              marginTop: "30px",
               color: "#740909",
             }}
           />
-          <p style={{ fontSize: "28px", marginTop: "15px", fontWeight: 600 }}>
+          <p style={{ fontSize: "28px", marginTop: "30px", fontWeight: 600 }}>
             Gestion des Seuperviseurs
           </p>
         </div>
@@ -74,7 +75,7 @@ export default function Superviseur() {
         style={{
           width: "95%",
           margin: "auto",
-          height: "400px",
+          height: "470px",
           marginTop: "30px",
           borderTopLeftRadius: "10px",
           borderTopRightRadius: "10px",
@@ -120,7 +121,8 @@ export default function Superviseur() {
               style={{
                 width: "200px",
                 height: "60%",
-                marginLeft: "420px",
+                marginLeft: "auto",
+                marginRight:"10px",
                 border: "1px solid #adadad",
                 outline: "none",
                 padding: "10px",
@@ -129,18 +131,18 @@ export default function Superviseur() {
               }}
               placeholder="Rechercher ..."
             />
-            <button
-              style={{
-                width: "100px",
-                height: "60%",
-                marginRight: "20px",
-                backgroundColor: "white",
-                borderRadius: "3px",
-              }}
-              onClick={handleOpen}
-            >
-              <AddIcon /> Ajouter
-            </button>
+              <button
+                style={{
+                  width: "100px",
+                  height: "60%",
+                  marginRight: "20px",
+                  backgroundColor: "white",
+                  borderRadius: "3px",
+                }}
+                onClick={handleOpen}
+              >
+                <AddIcon /> Ajouter
+              </button>
           </div>
         </div>
         <div

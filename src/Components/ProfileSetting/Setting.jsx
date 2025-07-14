@@ -5,10 +5,8 @@ const styles = {
   container: {
     color: "#333333",
     width: "100%",
-    maxWidth: "500px",
     padding: "25px",
-    borderRadius: "10px",
-    boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+    borderRadius: "3px",
     boxSizing: "border-box",
     margin: "0 auto",
   },
@@ -78,16 +76,16 @@ export default function Setting() {
       <div style={styles.divider}></div>
 
       {/* Langue */}
-      <div style={{ marginBottom: "20px" }}>
+{/*       <div style={{ marginBottom: "20px" }}>
         <label style={styles.label}>Language</label>
         <RadioGroup row style={styles.radioGroup}>
           <FormControlLabel value="fr" control={<Radio />} label="Français" />
           <FormControlLabel value="en" control={<Radio />} label="English" />
         </RadioGroup>
-      </div>
+      </div> */}
 
-      <div style={styles.divider}></div>
-
+{/*       <div style={styles.divider}></div>
+ */}
       {/* Mode */}
       <div>
         <label style={styles.label}>Mode</label>

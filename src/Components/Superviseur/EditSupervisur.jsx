@@ -63,7 +63,7 @@ export default function EditSupervisur() {
             onClick={() => seteditSuperviseur(false)}
           />
         </div>
-        <div style={{ width: "95%", margin: "auto" }}>
+        <div style={{ width: "100%" }}>
           <ToggleButtonGroup
             value={alignment}
             exclusive
@@ -73,20 +73,45 @@ export default function EditSupervisur() {
               }
             }}
             aria-label="text alignment"
+            style={{
+              backgroundColor: "#2f4f4f",
+              overflow: "hidden",
+              borderRadius: 0,
+            }}
           >
             <ToggleButton
-              style={{ width: "350px", height: "40px", borderRadius: 0 }}
               value="infoG"
-              aria-label="left aligned"
+              aria-label="Informations Générales"
+              style={{
+                width: "370px",
+                height: "45px",
+                backgroundColor:
+                  alignment === "infoG" ?  "transparent": "#5a6a6a" ,
+                color: "#ffffff",
+                fontSize: "15px",
+                textTransform: "uppercase",
+                transition: "all 0.3s ease",
+                border: "none",
+              }}
             >
-              Informations Generale
+              Informations Générales
             </ToggleButton>
+
             <ToggleButton
-              style={{ width: "350px", height: "40px", borderRadius: 0 }}
               value="editPwd"
-              aria-label="centered"
+              aria-label="Modifier Mot de Passe"
+              style={{
+                width: "378px",
+                height: "45px",
+                backgroundColor:
+                  alignment === "editPwd" ?"transparent":  "#5a6a6a" ,
+                color:"#ffffff",
+                fontSize: "15px",
+                transition: "all 0.3s ease",
+                border: "none",
+              }}
             >
-              Modifier Mot de passe
+              Modifier mot de passe
             </ToggleButton>
           </ToggleButtonGroup>
 

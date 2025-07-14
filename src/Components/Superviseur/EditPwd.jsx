@@ -1,8 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import { inputStyle } from "../../utils/Styles";
 import SaveIcon from "@mui/icons-material/Save";
-
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+import { Password } from "@mui/icons-material";
 export default function EditPwd() {
+  const [showPwd, setShowPwd] = useState(true);
+  const [showConfirmPwd, setShowConfirmPwd] = useState(true);
+
   return (
     <div>
       <div
@@ -14,14 +19,54 @@ export default function EditPwd() {
           marginTop: "30px",
         }}
       >
-        <div style={{ width: "60%" }}>
+        <div style={{ width: "60%", position: "relative" }}>
           <p className="mb-2">Mot de passe</p>
-          <input style={inputStyle} type="text" required />
+          <input style={inputStyle} type={showPwd?"text":"password"} required />
+          <VisibilityIcon
+            onClick={() => setShowPwd(!showPwd)}
+            style={{
+              display: showPwd ? "block" : "none",
+              cursor: "pointer",
+              position: "absolute",
+              top: 40,
+              right: 20,
+            }}
+          />
+          <VisibilityOffIcon
+            onClick={() => setShowPwd(!showPwd)}
+            style={{
+              position: "absolute",
+              right: 20,
+              top: 40,
+              display: !showPwd ? "block" : "none",
+              cursor: "pointer",
+            }}
+          />
         </div>
-        <div style={{ width: "60%" }}>
-          <p className="mb-2">Confirmer votre mot de passe</p>
+        <div style={{ width: "60%", position: "relative" }}>
+          <p className="mb-2">Confirmer mot de passe</p>
 
-          <input style={inputStyle} type="text" required />
+          <input style={inputStyle} type={showConfirmPwd?"text":"password"} required />
+          <VisibilityIcon
+            onClick={() => setShowConfirmPwd(!showConfirmPwd)}
+            style={{
+              display: showConfirmPwd ? "block" : "none",
+              cursor: "pointer",
+              position: "absolute",
+              top: 40,
+              right: 20,
+            }}
+          />
+          <VisibilityOffIcon
+            onClick={() => setShowConfirmPwd(!showConfirmPwd)}
+            style={{
+              position: "absolute",
+              right: 20,
+              top: 40,
+              display: !showConfirmPwd ? "block" : "none",
+              cursor: "pointer",
+            }}
+          />
         </div>{" "}
       </div>
       <div

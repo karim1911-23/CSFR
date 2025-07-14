@@ -31,12 +31,18 @@ export default function TableSuperviseur() {
     createData("Eclair", 262, 16.0, 24, 6.0),
     createData("Cupcake", 305, 3.7, 67, 4.3),
     createData("Gingerbread", 356, 16.0, 49, 3.9),
+    createData("Gingerbread", 356, 16.0, 49, 3.9),
+    createData("Gingerbread", 356, 16.0, 49, 3.9),
+    createData("Gingerbread", 356, 16.0, 49, 3.9),
+    createData("Gingerbread", 356, 16.0, 49, 3.9),
+    createData("Gingerbread", 356, 16.0, 49, 3.9),
   ];
   return (
     <div>
       <TableContainer
+        className="scroll-container"
         component={Paper}
-        style={{ ...themeStyles.container, height: "300px" }}
+        style={{ ...themeStyles.container, height: "365px" }}
       >
         <Table sx={{ minWidth: 650 }} size="small" aria-label="a dense table">
           <TableHead>

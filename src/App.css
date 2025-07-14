@@ -12,7 +12,7 @@
 }
 
 .scroll-container::-webkit-scrollbar-thumb {
-  background: #166d7b; /* Couleur du thumb */
+  background: #621404; /* Couleur du thumb */
   border-radius: 3px; /* Coins arrondis */
 }
 
@@ -25,3 +25,4 @@
   color:"black"
 
 }
+

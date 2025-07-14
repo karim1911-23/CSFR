@@ -1,11 +1,18 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { Link, Outlet } from "react-router-dom";
 import { Avatar } from "@mui/material";
 import { deepOrange } from "@mui/material/colors";
 import Menu from "../Components/Menu";
 import Header from "../Components/Header";
+import SideBar from "../Components/SideBar";
+import FooterMenu from "../Components/FooterMenu";
+import FooterSideBare from "../Components/FooterSideBare";
+import KeyboardDoubleArrowLeftIcon from "@mui/icons-material/KeyboardDoubleArrowLeft";
+import KeyboardDoubleArrowRightIcon from "@mui/icons-material/KeyboardDoubleArrowRight";
 export default function Dashboard() {
+  const [visibile, setvisibile] = useState(true)
+ 
   return (
     <>
       <div
@@ -53,7 +60,7 @@ export default function Dashboard() {
             </div>
           </div>
           <div>
-          <Header/>
+            <Header />
           </div>
         </div>
         <div
@@ -66,7 +73,7 @@ export default function Dashboard() {
           <div
             style={{
               background: "linear-gradient(to top, #cb0707,#6d2828)",
-              width: "18%",
+              width: visibile ? "5%" : "18%",
               height: "100%",
               borderRight: "1px solid black",
               position: "relative",
@@ -82,81 +89,38 @@ export default function Dashboard() {
               }}
               className="scroll-container"
             >
-              <Menu />
+              {visibile ? <SideBar /> : <Menu />}
             </div>
+            {visibile ? <FooterSideBare /> : <FooterMenu />}
             <div
               style={{
-                width: "90%",
                 display: "flex",
-                backgroundColor: "#2a2a2a",
                 position: "absolute",
-                left: 10,
-                bottom: 76,
-                height: "50px",
-                borderRadius: "5px",
-                border: "1px solid white",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-around",
-                color: "white",
+                left: visibile ? 64 : 230,
+                top: 0,
+                background: "linear-gradient(to top, #cb0707,#6d2828)",
               }}
             >
-              <Avatar
-                style={{ width: "30px", height: "30px" }}
-                sx={{ bgcolor: deepOrange[500] }}
-              >
-                K
-              </Avatar>
-              <div style={{ display: "flex", flexDirection: "column" }}>
-                <span style={{ fontSize: "16px" }}>Qasid Karim</span>
-                <span style={{ fontSize: "11px" }}>Admin</span>
-              </div>
-              <div
+              <KeyboardDoubleArrowRightIcon
+                onClick={() => setvisibile(!visibile)}
                 style={{
-                  width: "10px",
-                  height: "10px",
-                  borderRadius: "50%",
-                  backgroundColor: "green",
-                }}
-              ></div>
-            </div>
-            <Link to="/">
-              <div
-                style={{
-                  width: "90%",
-                  display: "flex",
-                  position: "absolute",
-                  left: 10,
-                  bottom: 16,
-                  height: "40px",
-                  borderRadius: "5px",
-                  border: "1px solid #9b1717",
+                  transform: visibile ? "rotate(0deg)" : "rotate(180deg)",
+                  transition: "transform 0.3s ease",
+                  fontSize: "28px",
+                  cursor: "pointer",
                   color: "white",
-                  backgroundColor: "#2a1e1e",
                 }}
-              >
-                <LogoutIcon
-                  style={{
-                    marginTop: "12px",
-                    fontSize: "18px",
-                    marginLeft: "27px",
-                  }}
-                />
-                <p
-                  style={{
-                    fontSize: "14px",
-                    marginTop: "8px",
-                    marginLeft: "20px",
-                    fontWeight: 500,
-                  }}
-                >
-                  Deconnexion
-                </p>
-              </div>
-            </Link>
+              />
+            </div>
           </div>
           <div
-            style={{ backgroundColor: "white", width: "82%", height: "100%" }}
+            style={{
+              backgroundColor: "white",
+              width: visibile ? "95%" : "82%",
+              height: "100%",
+              overflow: "auto",
+            }}
+            className="scroll-container"
           >
             <div>
               <Outlet />
