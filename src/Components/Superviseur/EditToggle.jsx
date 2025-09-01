@@ -1,157 +1,334 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import SaveIcon from "@mui/icons-material/Save";
-import CloseIcon from "@mui/icons-material/Close";
+import CircularProgress from "@mui/material/CircularProgress";
 import { useSuperviseur } from "../../Contexts/SuperviseurContext";
-import { inputStyle } from "../../utils/Styles";
+import { SuperviseurService } from "../../Services/SuperviseurService";
+import { ClientService } from "../../Services/ClientService";
 import Select from "react-select";
-import makeAnimated from "react-select/animated";
+import { LoginService } from "../../Services/LoginService";
+import { useToast } from "../../Contexts/ToastContext";
 
 export default function EditToggle() {
-  const { seteditSuperviseur, editSuperviseur } = useSuperviseur();
-  const [selectedFilieres, setSelectedFilieres] = useState([]);
-  const [fillieres, setFillieres] = useState([]);
+  const { seteditSuperviseur, editSuperviseurId } = useSuperviseur();
+
+  const [clients, setClients] = useState([]);
+  const [selectedClient, setSelectedClient] = useState(null);
+  const [regionsOptions, setRegionsOptions] = useState([]);
+  const [selectedRegions, setSelectedRegions] = useState([]);
+  const [vehiculeOptions, setVehiculeOptions] = useState([]);
+  const [selectedVehicules, setSelectedVehicules] = useState([]);
+  const [superviseur, setSuperviseur] = useState(null);
+  const [form, setForm] = useState({
+    id: "",
+    nom: "",
+    prenom: "",
+    telephone: "",
+    email: "",
+  });
+  const [loading, setLoading] = useState(false);
+  const { setClicked, clicked } = useSuperviseur();
+  const { showHideToast } = useToast();
+
+  /** Charger données superviseur et clients */
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const superviseurData = await SuperviseurService.getById(
+          editSuperviseurId
+        );
+        setSuperviseur(superviseurData);
+        console.log("Superviseur chargé:", superviseurData);
+
+        const clientsData = await ClientService.getAll();
+        const clientOptions = clientsData.map((c) => ({
+          value: c.id,
+          label: c.nom,
+          regions: c.regions || [],
+          vehicules: c.vehicules || [],
+        }));
+        setClients(clientOptions);
+
+        // Pré-remplir formulaire
+        setForm({
+          id: superviseurData.id,
+          nom: superviseurData.nom,
+          prenom: superviseurData.prenom,
+          telephone: superviseurData.telephone,
+          email: superviseurData.email,
+        });
+
+        // Client sélectionné
+        if (superviseurData.client) {
+          const clientSelect = clientOptions.find(
+            (c) => c.value === superviseurData.client.id
+          );
+          setSelectedClient(clientSelect || null);
+
+          // Régions pré-sélectionnées
+          setRegionsOptions(
+            clientSelect?.regions.map((r) => ({
+              value: r.id,
+              label: r.nom,
+            })) || []
+          );
+          setSelectedRegions(
+            superviseurData.regions?.map((r) => ({
+              value: r.id,
+              label: r.nom,
+            })) || []
+          );
+
+          // Véhicules pré-sélectionnés
+          setVehiculeOptions(
+            clientSelect?.vehicules.map((v) => ({
+              value: v.id,
+              label: v.matricule,
+            })) || []
+          );
+          setSelectedVehicules(
+            superviseurData.vehicules?.map((v) => ({
+              value: v.id,
+              label: v.matricule,
+            })) || []
+          );
+        }
+      } catch (error) {
+        console.error("Erreur chargement données:", error);
+      }
+    }
+
+    if (editSuperviseurId) fetchData();
+  }, [editSuperviseurId]);
+
+  /** Lors du changement de client */
+  useEffect(() => {
+    if (selectedClient) {
+      // Régions du client
+      setRegionsOptions(
+        selectedClient.regions.map((r) => ({
+          value: r.id,
+          label: r.nom,
+        }))
+      );
+
+      // Véhicules du client
+      setVehiculeOptions(
+        selectedClient.vehicules.map((v) => ({
+          value: v.id,
+          label: v.matricule,
+        }))
+      ); // ✅ Ne vide pas si c'est le même client qu'au départ
+      if (superviseur && selectedClient.value !== superviseur.client.id) {
+        setSelectedRegions([]);
+        setSelectedVehicules([]);
+      }
+    }
+  }, [selectedClient]);
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSave = async () => {
+    setLoading(true);
+    try {
+      const payload = {
+        ...form,
+        client: selectedClient ? { id: selectedClient.value } : null,
+        regions: selectedRegions.map((r) => ({ id: r.value })),
+        vehicules: selectedVehicules.map((v) => ({ id: v.value })),
+      };
+
+      console.log("Payload envoyé:", payload);
+
+      await SuperviseurService.update(payload);
+      await LoginService.update(editSuperviseurId, {
+        name: `${form.nom} ${form.prenom}`,
+      });
+
+      console.log("Superviseur mis à jour avec succès");
+      showHideToast("Superviseur mis à jour avec succès");
+      setClicked(clicked + 1); // Incrémente le compteur pour rafraîchir la liste
+      seteditSuperviseur(false); // Ferme le mode édition
+    } catch (error) {
+      console.error("Erreur mise à jour superviseur:", error);
+      showHideToast("Erreur lors de la mise à jour", "error");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <div>
-      <div
-        className="w-full "
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-around",
-        }}
-      >
-        <div className="mt-1" style={{ width: "40%" }}>
-          <p className="mb-2">Nom</p>
-          <input style={inputStyle} type="text" required />
-        </div>
-        <div className="mt-5" style={{ width: "40%" }}>
-          <p className="mb-2">Prenom</p>
-
-          <input style={inputStyle} type="text" required />
-        </div>
-      </div>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-around",
-        }}
-      >
-        <div style={{ width: "40%" }}>
-          <p className="mb-2">Email</p>
-          <input style={inputStyle} type="text" required />
-        </div>
-        <div style={{ width: "40%" }}>
-          <p className="mb-2">Telephone</p>
-
-          <input style={inputStyle} type="text" required />
-        </div>{" "}
-      </div>
-      {/* */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-around",
-        }}
-      >
-        <div style={{ width: "40%", marginBottom: "20px" }}>
-          <p className="mb-2">Client</p>
-          <Select
-            value={selectedFilieres}
-            onChange={(options) => setSelectedFilieres(options || [])}
-            options={fillieres}
-            isMulti // si c'est multi-sélection
-            styles={{
-              control: (provided) => ({
-                ...provided,
-                minHeight: "50px", // hauteur minimum
-                height: "50px", // hauteur fixe
-              }),
-              valueContainer: (provided) => ({
-                ...provided,
-                height: "50px",
-              }),
-              input: (provided) => ({
-                ...provided,
-                margin: "0px",
-              }),
-              indicatorsContainer: (provided) => ({
-                ...provided,
-                height: "50px",
-              }),
-            }}
-          />{" "}
-        </div>
-        <div style={{ width: "40%", marginBottom: "20px" }}>
-          <p className="mb-2">Vehicule</p>
-
-          <Select
-            value={selectedFilieres}
-            onChange={(options) => setSelectedFilieres(options || [])}
-            options={fillieres}
-            isMulti // si c'est multi-sélection
-            styles={{
-              control: (provided) => ({
-                ...provided,
-                minHeight: "50px", // hauteur minimum
-                height: "50px", // hauteur fixe
-              }),
-              valueContainer: (provided) => ({
-                ...provided,
-                height: "50px",
-              }),
-              input: (provided) => ({
-                ...provided,
-                margin: "0px",
-              }),
-              indicatorsContainer: (provided) => ({
-                ...provided,
-                height: "50px",
-              }),
-            }}
+    <div style={{ padding: "20px 0" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+        {/* NOM */}
+        <div>
+          <label style={labelStyle}>Nom</label>
+          <input
+            name="nom"
+            style={inputStyle}
+            type="text"
+            value={form.nom}
+            onChange={handleChange}
+            required
           />
-        </div>{" "}
+        </div>
+
+        {/* PRENOM */}
+        <div>
+          <label style={labelStyle}>Prénom</label>
+          <input
+            name="prenom"
+            style={inputStyle}
+            type="text"
+            value={form.prenom}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        {/* TELEPHONE */}
+        <div>
+          <label style={labelStyle}>Téléphone</label>
+          <input
+            name="telephone"
+            style={inputStyle}
+            type="text"
+            value={form.telephone}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        {/* CLIENT */}
+        <div>
+          <label style={labelStyle}>Client</label>
+          <Select
+            value={selectedClient}
+            onChange={setSelectedClient}
+            options={clients}
+            placeholder="Sélectionner un client"
+            styles={selectStyle}
+          />
+        </div>
+
+        {/* REGIONS */}
+        <div>
+          <label style={labelStyle}>Régions</label>
+          <Select
+            value={selectedRegions}
+            onChange={setSelectedRegions}
+            options={regionsOptions}
+            isMulti
+            placeholder="Sélectionner des régions"
+            styles={selectStyle}
+          />
+        </div>
+
+        {/* VEHICULES */}
+        <div>
+          <label style={labelStyle}>Véhicules</label>
+          <Select
+            value={selectedVehicules}
+            onChange={setSelectedVehicules}
+            options={vehiculeOptions}
+            isMulti
+            placeholder="Sélectionner des véhicules"
+            styles={selectStyle}
+          />
+        </div>
       </div>
-      <div
-        style={{
-          width: "100%",
-          marginTop: "10px",
-          display: "flex",
-          justifyContent: "end",
-        }}
-      >
+
+      {/* ACTIONS */}
+      <div style={footerStyle}>
         <button
-          style={{
-            background: "linear-gradient(to right, #105a5d,#6faeb1)",
-            width: "160px",
-            height: "40px",
-            borderRadius: "5px",
-            color: "white",
-            display: "flex",
-            justifyContent: "center",
-            marginRight: "40px",
-            boxShadow: "10px 17px 23px rgba(0, 0, 0, 0.2)",
-          }}
+          type="button"
+          onClick={() => seteditSuperviseur(false)}
+          style={cancelBtn}
         >
-          <SaveIcon
-            style={{
-              margin: "10px 8px 0px 10px",
-              fontSize: "20px",
-              fontWeight: 400,
-            }}
-          />
-          <p
-            style={{
-              margin: "6px 10px 0px 0px",
-              fontSize: "17px",
-              fontWeight: 400,
-            }}
-          >
-            Sauvegarder
-          </p>
+          Annuler
+        </button>
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={loading}
+          style={saveBtn}
+        >
+          {loading ? (
+            <>
+              <CircularProgress size={20} color="inherit" />
+              En cours...
+            </>
+          ) : (
+            <>
+              <SaveIcon style={{ fontSize: "20px" }} />
+              Sauvegarder
+            </>
+          )}
         </button>
       </div>
     </div>
   );
 }
+
+/** Styles */
+const labelStyle = {
+  display: "block",
+  marginBottom: "8px",
+  fontSize: "14px",
+  color: "#555",
+  fontWeight: "500",
+};
+
+const inputStyle = {
+  width: "100%",
+  padding: "10px 12px",
+  borderRadius: "8px",
+  border: "1px solid #ddd",
+  fontSize: "14px",
+  backgroundColor: "#f9f9f9",
+};
+
+const selectStyle = {
+  control: (provided) => ({
+    ...provided,
+    minHeight: "40px",
+    border: "1px solid #ddd",
+    borderRadius: "8px",
+    backgroundColor: "#f9f9f9",
+  }),
+};
+
+const footerStyle = {
+  display: "flex",
+  justifyContent: "flex-end",
+  borderTop: "1px solid #eee",
+  paddingTop: "20px",
+  marginTop: "30px",
+};
+
+const cancelBtn = {
+  padding: "10px 20px",
+  marginRight: "15px",
+  backgroundColor: "transparent",
+  color: "#666",
+  border: "1px solid #ddd",
+  borderRadius: "8px",
+  cursor: "pointer",
+  fontSize: "14px",
+  fontWeight: "500",
+};
+
+const saveBtn = {
+  padding: "10px 20px",
+  backgroundColor: "#0271e0",
+  color: "white",
+  border: "none",
+  borderRadius: "8px",
+  cursor: "pointer",
+  fontSize: "14px",
+  fontWeight: "500",
+  display: "flex",
+  alignItems: "center",
+  gap: "8px",
+};

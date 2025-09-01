@@ -1,161 +1,181 @@
-import GroupsIcon from "@mui/icons-material/Groups";
-import AddIcon from "@mui/icons-material/Add";
-import FormatListBulletedIcon from "@mui/icons-material/FormatListBulleted";
-import { Box, Modal } from "@mui/material";
+import React, { useState } from "react";
+import {
+  Box,
+  Button,
+  Container,
+  Modal,
+  Paper,
+  TextField,
+  Typography,
+  InputAdornment,
+  useTheme,
+} from "@mui/material";
+import {
+  Groups as GroupsIcon,
+  Add as AddIcon,
+  FormatListBulleted as ListIcon,
+  Search as SearchIcon,
+} from "@mui/icons-material";
 import NewSuperviseur from "../Components/Superviseur/NewSuperviseur";
 import TableSuperviseur from "../Components/Superviseur/TableSuperviseur";
-import { styleAddSuper } from "../utils/Styles";
-import { useSuperviseur } from "../Contexts/SuperviseurContext";
 import SuperviseurModal from "../Components/Superviseur/SuperviseurModal";
-import { Link } from "react-router-dom";
+import { useSuperviseur } from "../Contexts/SuperviseurContext";
 
 export default function Superviseur() {
+  const theme = useTheme();
   const { openAdd, setOpenAdd } = useSuperviseur();
-  const handleOpen = () => setOpenAdd(true);
+  const [searchSuperviseur, setSearchSuperviseur] = useState("");
+
   return (
-    <div style={{ backgroundColor: "#f7f7f7", height: "580px", width: "100%" }}>
+    <Container maxWidth="xl" sx={{ py: 3 }}>
+      {/* Modal pour ajouter un superviseur */}
       <Modal
-        style={{ backgroundColor: "transparent" }}
         open={openAdd}
-        onclose={openAdd}
+        onClose={() => setOpenAdd(false)}
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description"
       >
-        <Box sx={styleAddSuper}>
+        <Box
+          sx={{
+            position: "absolute",
+            top: "50%",
+            left: "56%",
+            transform: "translate(-50%, -50%)",
+            width: 800,
+            borderRadius: 2,
+          }}
+        >
           <NewSuperviseur />
         </Box>
       </Modal>
-      <div>
-        <SuperviseurModal />
-      </div>
-      <div
-        style={{
-          width: "100%",
+
+      <SuperviseurModal />
+
+      {/* En-tête de page */}
+      <Box
+        sx={{
           display: "flex",
           alignItems: "center",
-          justifyContent: "space-between",
+          mb: 4,
+          [theme.breakpoints.down("sm")]: {
+            flexDirection: "column",
+            alignItems: "flex-start",
+          },
         }}
       >
-        <div style={{ display: "flex", alignItems: "center" }}>
-          <GroupsIcon
-            style={{
-              fontSize: "37px",
-              marginLeft: "30px",
-              marginRight: "20px",
-              marginTop: "30px",
-              color: "#740909",
-            }}
-          />
-          <p style={{ fontSize: "28px", marginTop: "30px", fontWeight: 600 }}>
-            Gestion des Seuperviseurs
-          </p>
-        </div>
-        <div
-          style={{
-            backgroundColor: "green",
-            width: "40px",
-            cursor: "pointer",
-            border: "2px solid white",
-            borderRadius: "50%",
-            height: "40px",
-            boxShadow: "0 10px 12px rgba(0, 0, 0, 0.2)",
+        <GroupsIcon
+          sx={{
+            fontSize: 30,
+            mr: 1,
+            ml: 4,
+            color: "#414652",
+          }}
+        />
+        <Typography
+          variant="h4"
+          component="h1"
+          sx={{
+            fontWeight: 600,
+            color: "#414652",
+            fontSize: "25px",
+          }}
+        >
+          Gestion des Superviseurs
+        </Typography>
+      </Box>
 
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            marginRight: "40px",
-            marginTop: "20px",
-            visibility: "hidden",
-          }}
-        >
-          <img src="../imgs/excel.png" width={30} />
-        </div>
-      </div>
-      <div
-        style={{
-          width: "95%",
-          margin: "auto",
-          height: "470px",
-          marginTop: "30px",
-          borderTopLeftRadius: "10px",
-          borderTopRightRadius: "10px",
-          boxShadow: "13px 10px 20px 12px rgba(0, 0, 0, 0.2)",
+      {/* Carte principale */}
+      <Paper
+        elevation={3}
+        sx={{
+          borderRadius: 2,
+          overflow: "hidden",
+          mb: 3,
         }}
       >
-        <div
-          style={{
-            background: "linear-gradient(to right, #0271e0,#7193b5)",
-            width: "100%",
-            margin: "auto",
-            marginTop: "30px",
-            borderTopLeftRadius: "10px",
-            borderTopRightRadius: "10px",
+        {/* En-tête de section */}
+        <Box
+          sx={{
+            backgroundColor: "#414652",
+            py: 2,
+            px: 3,
+            display: "flex",
+            flexDirection: { xs: "column", sm: "row" },
+            alignItems: { xs: "flex-start", sm: "center" },
+            justifyContent: "space-between",
+            gap: 2,
           }}
         >
-          <div
-            style={{
-              width: "100%",
-              height: "60px",
+          <Box sx={{ display: "flex", alignItems: "center", color: "white" }}>
+            <ListIcon sx={{ mr: 1.5 }} />
+            <Typography variant="h6" sx={{ fontWeight: 500 }}>
+              Liste des Superviseurs
+            </Typography>
+          </Box>
+
+          <Box
+            sx={{
               display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
+              gap: 2,
+              width: { xs: "100%", sm: "auto" },
+              flexDirection: { xs: "column", sm: "row" },
             }}
           >
-            <div
-              style={{ display: "flex", alignItems: "center", color: "white" }}
-            >
-              <FormatListBulletedIcon
-                style={{ marginLeft: "20px", fontSize: "24px" }}
-              />
-              <p
-                style={{
-                  fontSize: "20px",
-                  marginLeft: "20px",
-                  fontWeight: 400,
-                }}
-              >
-                List des superviseurs
-              </p>
-            </div>
-            <input
-              style={{
-                width: "200px",
-                height: "60%",
-                marginLeft: "auto",
-                marginRight:"10px",
-                border: "1px solid #adadad",
-                outline: "none",
-                padding: "10px",
-                borderRadius: "4px",
-                fontSize: "15px",
+            <TextField
+              placeholder="Rechercher..."
+              size="small"
+              sx={{
+                backgroundColor: "rgba(255,255,255,0.2)",
+                borderRadius: 1,
+                "& .MuiOutlinedInput-root": {
+                  color: "white",
+                  "& fieldset": {
+                    border: "none",
+                  },
+                  "& input::placeholder": {
+                    color: "rgba(255,255,255,0.7)",
+                  },
+                },
+                [theme.breakpoints.down("sm")]: {
+                  width: "100%",
+                },
               }}
-              placeholder="Rechercher ..."
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon sx={{ color: "rgba(255,255,255,0.7)" }} />
+                  </InputAdornment>
+                ),
+              }}
+              value={searchSuperviseur}
+              onChange={(e) => setSearchSuperviseur(e.target.value)}
             />
-              <button
-                style={{
-                  width: "100px",
-                  height: "60%",
-                  marginRight: "20px",
-                  backgroundColor: "white",
-                  borderRadius: "3px",
-                }}
-                onClick={handleOpen}
-              >
-                <AddIcon /> Ajouter
-              </button>
-          </div>
-        </div>
-        <div
-          style={{
-            backgroundColor: "green",
-            width: "97%",
-            margin: "auto",
-            marginTop: "20px",
-          }}
-        >
+
+            <Button
+              variant="contained"
+              startIcon={<AddIcon />}
+              onClick={() => setOpenAdd(true)}
+              sx={{
+                backgroundColor: "white",
+                color: theme.palette.primary.main,
+                "&:hover": {
+                  backgroundColor: "rgba(255,255,255,0.9)",
+                },
+                [theme.breakpoints.down("sm")]: {
+                  width: "100%",
+                },
+              }}
+            >
+              Ajouter
+            </Button>
+          </Box>
+        </Box>
+
+        {/* Tableau */}
+        <Box sx={{ p: 3 }}>
           <TableSuperviseur />
-        </div>
-      </div>
-    </div>
+        </Box>
+      </Paper>
+    </Container>
   );
 }

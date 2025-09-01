@@ -1,28 +1,56 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@import url("~leaflet/dist/leaflet.css");
 
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+}
 .scroll-container::-webkit-scrollbar {
-  width: 3px; /* Largeur de la scrollbar */
+  width: 5px; /* Largeur de la scrollbar */
 }
 
 .scroll-container::-webkit-scrollbar-track {
   background: #f1f1f1; /* Couleur de fond de la track */
-  border-radius: 3px; /* Coins arrondis */
 }
 
 .scroll-container::-webkit-scrollbar-thumb {
-  background: #621404; /* Couleur du thumb */
-  border-radius: 3px; /* Coins arrondis */
+  background: #3e424d; /* Couleur du thumb */
 }
 
 .scroll-container::-webkit-scrollbar-thumb:hover {
   background: #555; /* Couleur du thumb au survol */
 }
 
-.btnLogin:hover{
-  background: linear-gradient(to right, #d95050, #732d2d);
-  color:"black"
-
+.btnLogin:hover {
+  background: linear-gradient(to right, #0f0c0c, #1a1625);
+  color: "black";
 }
 
+select {
+  background-color: #f9f9f9;
+  color: black;
+}
+
+select option {
+  background-color: white;
+  color: black;
+}
+
+.selectItem {
+  color: black; /* Définir la couleur du texte en noir */
+}
+
+/* Dans votre fichier CSS global */
+input:invalid,
+select:invalid {
+  border-color: #ff4444 !important;
+}
+
+.error-message {
+  color: #ff4444;
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 500;
+}

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -12,31 +12,56 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import { click } from "@testing-library/user-event/dist/click";
 import { useSuperviseur } from "../../Contexts/SuperviseurContext";
 import { themeStyles } from "../../utils/Styles";
+import { ClientService } from "../../Services/ClientService";
+import { useClient } from "../../Contexts/ClientContexte";
 export default function TableClient() {
   const {
-    setdeleteSuperviseur,
-    setdeleteSuperviseurId,
-    seteditSuperviseur,
-    seteditSuperviseurId,
-    setshowSuperviseur,
-    setshowSuperviseurId,
-  } = useSuperviseur();
-  function createData(name, calories, fat, carbs, protein) {
-    return { name, calories, fat, carbs, protein };
+    setdeleteClient,
+    setshowClient,
+    setshowClientId,
+    seteditClient,
+    seteditClientId,
+    setdeleteClientId,
+    clickedClient,
+    searchClient,
+  } = useClient();
+  function createData(id, logo, nom, telephone, email) {
+    return { id, logo, nom, telephone, email };
   }
 
-  const rows = [
-    createData("Frozen yoghurt", 159, 6.0, 24, 4.0),
-    createData("Ice cream sandwich", 237, 9.0, 37, 4.3),
-    createData("Eclair", 262, 16.0, 24, 6.0),
-    createData("Cupcake", 305, 3.7, 67, 4.3),
-    createData("Gingerbread", 356, 16.0, 49, 3.9),
-    createData("Gingerbread", 356, 16.0, 49, 3.9),
-    createData("Gingerbread", 356, 16.0, 49, 3.9),
-    createData("Gingerbread", 356, 16.0, 49, 3.9),
-    createData("Gingerbread", 356, 16.0, 49, 3.9),
-    createData("Gingerbread", 356, 16.0, 49, 3.9),
-  ];
+  const [data, setData] = useState([]);
+  async function get() {
+    try {
+      const res = await ClientService.getAll();
+      setData(res);
+      console.log(res);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+  useEffect(() => {
+    get();
+  }, [clickedClient]);
+
+  useEffect(() => {
+    async function getSearch(searchClient) {
+      try {
+        const res = await ClientService.search(searchClient);
+
+        setData(res);
+      } catch (error) {
+        console.log(error);
+      }
+      if (!searchClient) {
+        get();
+      }
+    }
+    getSearch(searchClient);
+  }, [searchClient]);
+
+  const rows = data.map((d) => {
+    return createData(d.id, d.logo, d.nom, d.telephone, d.email);
+  });
   return (
     <div>
       <TableContainer
@@ -47,7 +72,7 @@ export default function TableClient() {
         <Table sx={{ minWidth: 650 }} size="small" aria-label="a dense table">
           <TableHead>
             <TableRow>
-              {["Logo", "Prenom", "Telephone", "Habillage", "Actions"].map(
+              {["Id", "Logo", "Nom", "Telephone", "Email", "Actions"].map(
                 (header) => (
                   <TableCell
                     key={header}
@@ -67,22 +92,34 @@ export default function TableClient() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {rows.map((row) => (
+            {rows.map((row, index) => (
               <TableRow
-                key={row.name}
+                key={row.id}
                 sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
               >
                 <TableCell component="th" scope="row">
-                  {row.name}
+                  {index + 1}
                 </TableCell>
-                <TableCell align="center">{row.calories}</TableCell>
-                <TableCell align="center">{row.fat}</TableCell>
-                <TableCell align="center">{row.carbs}</TableCell>
+                <TableCell align="center">
+                  {row.logo ? (
+                    <img
+                      src={row.logo}
+                      alt="logo"
+                      width={50}
+                      style={{ borderRadius: 5 }}
+                    />
+                  ) : (
+                    "—"
+                  )}
+                </TableCell>
+                <TableCell align="center">{row.nom}</TableCell>
+                <TableCell align="center">{row.telephone}</TableCell>
+                <TableCell align="center">{row.email}</TableCell>
                 <TableCell align="center">
                   <VisibilityIcon
                     onClick={() => {
-                      setshowSuperviseur(true);
-                      setshowSuperviseurId(row.name);
+                      setshowClient(true);
+                      setshowClientId(row.id);
                     }}
                     style={{ margin: "0px 3px 0px 3px", cursor: "pointer" }}
                   />
@@ -93,8 +130,8 @@ export default function TableClient() {
                       cursor: "pointer",
                     }}
                     onClick={() => {
-                      seteditSuperviseur(true);
-                      seteditSuperviseurId(row.name);
+                      seteditClient(true);
+                      seteditClientId(row.id);
                     }}
                   />
                   <DeleteIcon
@@ -104,8 +141,8 @@ export default function TableClient() {
                       cursor: "pointer",
                     }}
                     onClick={() => {
-                      setdeleteSuperviseur(true);
-                      setdeleteSuperviseurId(row.name);
+                      setdeleteClient(true);
+                      setdeleteClientId(row.id);
                     }}
                   />
                 </TableCell>

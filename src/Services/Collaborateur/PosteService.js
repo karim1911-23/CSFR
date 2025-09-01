@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export class PosteService {
-  static urlApi = process.env.REACT_APP_API_URL + "api/admin/poste";
+  static urlApi = process.env.REACT_APP_API_URL + "api/admin/poste/";
 
   static getHeader() {
     const token = sessionStorage.getItem("token");
@@ -14,7 +14,7 @@ export class PosteService {
   static async create(poste) {
     const res = await axios({
       method: "POST",
-      url: this.urlApi + "/create",
+      url: this.urlApi + "create",
       data: poste,
       headers: this.getHeader(),
     });
@@ -24,7 +24,7 @@ export class PosteService {
   static async update(poste) {
     const res = await axios({
       method: "PUT",
-      url: this.urlApi + "/update",
+      url: this.urlApi + "update",
       data: poste,
       headers: this.getHeader(),
     });
@@ -52,7 +52,15 @@ export class PosteService {
   static async getAll() {
     const res = await axios({
       method: "GET",
-      url: this.urlApi + "/all",
+      url: this.urlApi + "all",
+      headers: this.getHeader(),
+    });
+    return res.data;
+  }
+  static async getcount() {
+    const res = await axios({
+      method: "GET",
+      url: this.urlApi + "count",
       headers: this.getHeader(),
     });
     return res.data;

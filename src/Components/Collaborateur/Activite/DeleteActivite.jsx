@@ -1,9 +1,22 @@
 import React from "react";
 import { useCollaborateur } from "../../../Contexts/CollaborateurContext";
 import CancelIcon from "@mui/icons-material/Cancel";
-import { inputStyle } from "../../../utils/Styles";
+import { ActiviteService } from "../../../Services/Collaborateur/ActiviteService";
+
 export default function DeleteActivite() {
-  const { setopenDeleteActivite } = useCollaborateur();
+  const { setopenDeleteActivite, idDeleteActivite, clicked, setclicked } =
+    useCollaborateur();
+
+  const handleDelete = async () => {
+    try {
+      await ActiviteService.delete(idDeleteActivite); // Appel à ta méthode delete
+      setopenDeleteActivite(false);
+      setclicked(clicked + 1); // pour recharger liste si tu utilises un compteur
+    } catch (error) {
+      console.error("Erreur lors de la suppression :", error);
+    }
+  };
+
   return (
     <div
       style={{
@@ -27,11 +40,14 @@ export default function DeleteActivite() {
           margin: "auto",
         }}
       >
-        <p style={{ fontSize: "20px" }}> Confirmer la suppression</p>
+        <p style={{ fontSize: "20px" }}>Confirmer la suppression</p>
+        <CancelIcon
+          style={{ fontSize: "29px", cursor: "pointer" }}
+          onClick={() => setopenDeleteActivite(false)}
+        />
       </div>
       <div style={{ width: "95%", margin: "auto", marginTop: "20px" }}>
-        Êtes-vous sûr de vouloir supprimer cette Activite{" "}
-        <strong>superviseur</strong> ?
+        Êtes-vous sûr de vouloir supprimer cette Activité ?
         <div
           style={{
             width: "100%",
@@ -47,8 +63,8 @@ export default function DeleteActivite() {
               height: "40px",
               marginTop: "10px",
               backgroundColor: "#585858",
-              border:0,
-              outline:"none",
+              border: 0,
+              outline: "none",
               borderRadius: "5px",
               color: "white",
               boxShadow: "0 17px 12px rgba(0, 0, 0, 0.2)",
@@ -58,6 +74,7 @@ export default function DeleteActivite() {
             Annuler
           </button>
           <button
+            onClick={handleDelete}
             style={{
               width: "45%",
               textAlign: "center",
@@ -67,6 +84,7 @@ export default function DeleteActivite() {
               borderRadius: "5px",
               color: "white",
               boxShadow: "0 17px 12px rgba(0, 0, 0, 0.2)",
+              cursor: "pointer",
             }}
           >
             Supprimer

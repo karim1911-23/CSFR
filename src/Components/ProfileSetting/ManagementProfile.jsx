@@ -15,36 +15,39 @@ import Setting from "./Setting";
 import Profile from "./Profile";
 
 const darkStyles = {
-  backgroundColor: "#121212",
-  color: "#ffffff",
-  borderColor: "#424242",
-  hoverBgColor: "#1e1e1e",
+  backgroundColor: "#2d323d", // Darker shade of base color
+  color: "black",
+  borderColor: "#414652", // Base color
+  hoverBgColor: "#383e4b", // Slightly lighter
   hoverTextColor: "#ffffff",
-  buttonBgColor: "#333333",
+  buttonBgColor: "#414652", // Base color
   buttonTextColor: "#ffffff",
-  buttonHoverBgColor: "#555555",
+  buttonHoverBgColor: "#4e5564", // Lighter variant
+  activeColor: "#5a6275", // Lightest variant for active states
 };
 
 const lightStyles = {
-  backgroundColor: "#ffffff",
-  color: "#000000",
-  borderColor: "#e0e0e0",
-  hoverBgColor: "#f5f5f5",
-  hoverTextColor: "#000000",
-  buttonBgColor: "#e0e0e0",
-  buttonTextColor: "#000000",
-  buttonHoverBgColor: "#d6d6d6",
+  backgroundColor: "#f5f6f8", // Very light gray
+  color: "#414652", // Base color as text
+  borderColor: "#d1d5db",
+  hoverBgColor: "#e5e7eb",
+  hoverTextColor: "#414652",
+  buttonBgColor: "#e5e7eb",
+  buttonTextColor: "#414652",
+  buttonHoverBgColor: "#d1d5db",
+  activeColor: "#b8bec9",
 };
 
 export default function ManagementProfile({ profil, setProfil }) {
   const [alignment, setAlignment] = useState("profile");
+  const [theme] = useState("dark"); // Default to dark theme
 
   const handleAlignment = (event, newAlignment) => {
     setAlignment(newAlignment);
   };
   const navigate = useNavigate();
 
-  const styles = "dark" !== "dark" ? darkStyles : lightStyles;
+  const styles = theme === "dark" ? darkStyles : lightStyles;
 
   function Logout() {
     if (localStorage.getItem("token")) {
@@ -58,20 +61,22 @@ export default function ManagementProfile({ profil, setProfil }) {
   }
 
   return (
-    <Modal open={profil} onClose={()=>setProfil(false)}>
+    <Modal open={profil} onClose={() => setProfil(false)}>
       <Card
         sx={{ minWidth: 240 }}
         style={{
           position: "absolute",
-          right: "310px",
-          top: profil ? "46px" : "-500px",
+          top: profil ? "50%" : "-500px",
           border: `1px solid ${styles.borderColor}`,
           zIndex: 1000,
-          background: styles.backgroundColor,
+          
+          left: "50%",
+          transform: "translate(-50%, -50%)",
           color: styles.color,
           width: "700px",
-          height: "540px",
-          boxShadow: "0 0 20px rgba(0, 0, 0, 0.8)",
+          height: "600px",
+          boxShadow: "0 0 20px rgba(0, 0, 0, 0.5)",
+          borderRadius: "8px",
         }}
       >
         <CardContent>
@@ -93,10 +98,15 @@ export default function ManagementProfile({ profil, setProfil }) {
                 border: `1px solid ${styles.borderColor}`,
                 borderRadius: "50%",
                 cursor: "pointer",
+                backgroundColor: styles.buttonBgColor,
+                color: styles.buttonTextColor,
+                "&:hover": {
+                  backgroundColor: styles.buttonHoverBgColor,
+                },
               }}
               onClick={() => setProfil(false)}
             >
-              <CloseIcon />
+              <CloseIcon fontSize="small" />
             </div>
           </div>
           <div style={{ width: "100%", borderRadius: 0 }}>
@@ -105,55 +115,73 @@ export default function ManagementProfile({ profil, setProfil }) {
               exclusive
               onChange={handleAlignment}
               aria-label="text alignment"
+              sx={{
+                width: "100%",
+                "& .MuiToggleButtonGroup-grouped": {
+                  border: 0,
+                },
+              }}
             >
               <ToggleButton
                 style={{
-                  width: "330px",
+                  width: "100%",
                   height: "40px",
-                  borderRadius: 0,
+                  borderRadius: "4px 0 0 4px",
                   backgroundColor:
-                    alignment === "profile" ? "#067a7c" : "#cecece",
-                  color: "white",
+                    alignment === "profile"
+                      ? styles.activeColor
+                      : styles.buttonBgColor,
+                  color: styles.buttonTextColor,
                   transition: "all 0.3s ease",
-                  border: "none",
+                  "&:hover": {
+                    backgroundColor: styles.buttonHoverBgColor,
+                  },
                 }}
                 value="profile"
                 aria-label="left aligned"
               >
-                Profle
+                <AccountCircleIcon sx={{ mr: 1 }} />
+                Profile
               </ToggleButton>
-              <ToggleButton
+              {/*  <ToggleButton
                 style={{
-                  width: "337px",
+                  width: "50%",
                   height: "40px",
-                  borderRadius: 0,
+                  borderRadius: "0 4px 4px 0",
                   backgroundColor:
-                    alignment === "parametre" ? "#067a7c" : "#cecece",
-                  color: "white",
+                    alignment === "parametre"
+                      ? styles.activeColor
+                      : styles.buttonBgColor,
+                  color: styles.buttonTextColor,
                   transition: "all 0.3s ease",
-                  border: "none",
+                  "&:hover": {
+                    backgroundColor: styles.buttonHoverBgColor,
+                  },
                 }}
                 value="parametre"
                 aria-label="centered"
               >
-                Parametre
-              </ToggleButton>
+                <SettingsIcon sx={{ mr: 1 }} />
+                Settings
+              </ToggleButton> */}
             </ToggleButtonGroup>
+            <Divider sx={{ my: 2 }} />
             <div
               style={{
                 width: "100%",
+                height: "440px",
+                overflow: "auto",
               }}
             >
-              {alignment === "profile" && <Profile />}
-              <div
-                style={{
-                  width: "100%",
-                  backgroundColor: "white",
-                }}
-              >
-                {" "}
-                {alignment === "parametre" && <Setting />}
-              </div>
+              {alignment === "profile" && <Profile theme={theme} />}
+              {alignment === "parametre" && (
+                <Setting
+                  style={{
+                    backgroundColor:
+                      theme === "dark" ? darkStyles.backgroundColor : "#fff",
+                  }}
+                />
+              )}
             </div>
           </div>
         </CardContent>

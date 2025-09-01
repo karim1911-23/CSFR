@@ -1,9 +1,43 @@
-import React from 'react'
+import React, { useEffect, useState } from "react";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { inputStyle } from "../../../utils/Styles";
 import { useCollaborateur } from "../../../Contexts/CollaborateurContext";
+import { PosteService } from "../../../Services/Collaborateur/PosteService";
+
 export default function EditPoste() {
-  const {setopenEditPoste}=useCollaborateur()
+  const { setopenEditPoste, idEditPoste, clicked, setclicked } =
+    useCollaborateur();
+  const [posteValue, setPosteValue] = useState("");
+
+  useEffect(() => {
+    const fetchPoste = async () => {
+      try {
+        const res = await PosteService.getById(idEditPoste);
+        setPosteValue(res.poste);
+      } catch (error) {
+        console.error("Erreur lors du chargement du poste :", error);
+      }
+    };
+
+    if (idEditPoste) {
+      fetchPoste();
+    }
+  }, [idEditPoste]);
+
+  const handleUpdate = async () => {
+    try {
+      const data = {
+        id: idEditPoste,
+        poste: posteValue,
+      };
+      await PosteService.update(data);
+      setopenEditPoste(false);
+      setclicked(clicked + 1);
+    } catch (error) {
+      console.error("Erreur lors de la mise à jour :", error);
+    }
+  };
+
   return (
     <div
       style={{
@@ -34,8 +68,14 @@ export default function EditPoste() {
         />
       </div>
       <div style={{ width: "95%", margin: "auto", marginTop: "40px" }}>
-        <input style={inputStyle} placeholder="Poste" />
+        <input
+          style={inputStyle}
+          placeholder="Poste"
+          value={posteValue}
+          onChange={(e) => setPosteValue(e.target.value)}
+        />
         <button
+          onClick={handleUpdate}
           style={{
             width: "100%",
             textAlign: "center",

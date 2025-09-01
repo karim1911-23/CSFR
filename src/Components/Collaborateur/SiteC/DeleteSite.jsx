@@ -1,8 +1,22 @@
-import React from 'react'
-import { useCollaborateur } from '../../../Contexts/CollaborateurContext';
+import React from "react";
+import { useCollaborateur } from "../../../Contexts/CollaborateurContext";
+import CancelIcon from "@mui/icons-material/Cancel";
+import { SiteService } from "../../../Services/Collaborateur/SiteService";
 
 export default function DeleteSite() {
-  const {setopenDeleteSite}=useCollaborateur()
+  const { setopenDeleteSite, idDeleteSite, clicked, setclicked } =
+    useCollaborateur();
+
+  const handleDelete = async () => {
+    try {
+      await SiteService.delete(idDeleteSite);
+      setopenDeleteSite(false);
+      setclicked(clicked + 1);
+    } catch (error) {
+      console.error("Erreur lors de la suppression :", error);
+    }
+  };
+
   return (
     <div
       style={{
@@ -26,11 +40,15 @@ export default function DeleteSite() {
           margin: "auto",
         }}
       >
-        <p style={{ fontSize: "20px" }}> Confirmer la suppression</p>
+        <p style={{ fontSize: "20px" }}>Confirmer la suppression</p>
+        <CancelIcon
+          style={{ fontSize: "29px", cursor: "pointer" }}
+          onClick={() => setopenDeleteSite(false)}
+        />
       </div>
       <div style={{ width: "95%", margin: "auto", marginTop: "20px" }}>
-        Êtes-vous sûr de vouloir supprimer ce Site{" "}
-        <strong>superviseur</strong> ?
+        Êtes-vous sûr de vouloir supprimer ce Site <strong>superviseur</strong>{" "}
+        ?
         <div
           style={{
             width: "100%",
@@ -57,6 +75,7 @@ export default function DeleteSite() {
             Annuler
           </button>
           <button
+            onClick={handleDelete}
             style={{
               width: "45%",
               textAlign: "center",

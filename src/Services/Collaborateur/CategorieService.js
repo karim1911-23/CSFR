@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export class CategorieService {
-  static urlApi = process.env.REACT_APP_API_URL + "api/admin/catego";
+  static urlApi = process.env.REACT_APP_API_URL + "api/admin/catego/";
 
   static getHeader() {
     const token = sessionStorage.getItem("token");
@@ -14,7 +14,7 @@ export class CategorieService {
   static async create(categorie) {
     const res = await axios({
       method: "POST",
-      url: this.urlApi + "/create",
+      url: this.urlApi + "create",
       data: categorie,
       headers: this.getHeader(),
     });
@@ -24,7 +24,7 @@ export class CategorieService {
   static async update(categorie) {
     const res = await axios({
       method: "PUT",
-      url: this.urlApi + "/update",
+      url: this.urlApi + "update",
       data: categorie,
       headers: this.getHeader(),
     });
@@ -52,7 +52,16 @@ export class CategorieService {
   static async getAll() {
     const res = await axios({
       method: "GET",
-      url: this.urlApi + "/all",
+      url: this.urlApi + "all",
+      headers: this.getHeader(),
+    });
+    return res.data;
+  }
+
+  static async getcount() {
+    const res = await axios({
+      method: "GET",
+      url: this.urlApi + "count",
       headers: this.getHeader(),
     });
     return res.data;

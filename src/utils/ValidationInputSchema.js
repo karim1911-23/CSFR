@@ -59,3 +59,73 @@ export const posteSchema = z.object({
     })
     .min(1, "Le nom du poste est requis"),
 });
+
+// ✅ Marque
+export const marqueSchema = z.object({
+  marque: z
+    .string({
+      required_error: "Le nom de la marque est requis",
+      invalid_type_error: "Valeur invalide",
+    })
+    .min(1, "Le nom de la marque est requis"),
+});
+
+// ✅ Modèle
+export const modeleSchema = z.object({
+  modele: z
+    .string({
+      required_error: "Le nom du modèle est requis",
+      invalid_type_error: "Valeur invalide",
+    })
+    .min(1, "Le nom du modèle est requis"),
+});
+
+// ✅ Type
+export const typeSchema = z.object({
+  type: z
+    .string({
+      required_error: "Le type est requis",
+      invalid_type_error: "Valeur invalide",
+    })
+    .min(1, "Le type est requis"),
+});
+
+// ✅ Tonnage
+export const tonnageSchema = z.object({
+  tonnage: z
+    .string({
+      required_error: "Le tonnage est requis",
+      invalid_type_error: "Valeur invalide",
+    })
+    .min(1, "Le tonnage est requis"),
+});
+
+// ✅ Energie
+export const energieSchema = z.object({
+  energie: z
+    .string({
+      required_error: "Le type d'énergie est requis",
+      invalid_type_error: "Valeur invalide",
+    })
+    .min(1, "Le type d'énergie est requis"),
+});
+
+// ✅ ProprieteCarteGrise
+export const proprieteCarteGriseSchema = z.object({
+  proprieteCarteGrise: z
+    .string({
+      required_error: "La propriété de carte grise est requise",
+      invalid_type_error: "Valeur invalide",
+    })
+    .min(1, "La propriété de carte grise est requise"),
+});
+
+// ✅ LieuArret
+export const lieuArretSchema = z.object({
+  lieu: z
+    .string({
+      required_error: "Le lieu d'arrêt est requis",
+      invalid_type_error: "Valeur invalide",
+    })
+    .min(1, "Le lieu d'arrêt est requis"),
+});

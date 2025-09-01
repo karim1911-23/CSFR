@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export class SiteService {
-  static urlApi = process.env.REACT_APP_API_URL + "api/admin/site";
+  static urlApi = process.env.REACT_APP_API_URL + "api/admin/site/";
 
   static getHeader() {
     const token = sessionStorage.getItem("token");
@@ -14,7 +14,7 @@ export class SiteService {
   static async create(site) {
     const res = await axios({
       method: "POST",
-      url: this.urlApi + "/create",
+      url: this.urlApi + "create",
       data: site,
       headers: this.getHeader(),
     });
@@ -24,7 +24,7 @@ export class SiteService {
   static async update(site) {
     const res = await axios({
       method: "PUT",
-      url: this.urlApi + "/update",
+      url: this.urlApi + "update",
       data: site,
       headers: this.getHeader(),
     });
@@ -52,7 +52,15 @@ export class SiteService {
   static async getAll() {
     const res = await axios({
       method: "GET",
-      url: this.urlApi + "/all",
+      url: this.urlApi + "all",
+      headers: this.getHeader(),
+    });
+    return res.data;
+  }
+  static async getcount() {
+    const res = await axios({
+      method: "GET",
+      url: this.urlApi + "count",
       headers: this.getHeader(),
     });
     return res.data;

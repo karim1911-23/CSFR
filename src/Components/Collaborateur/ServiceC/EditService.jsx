@@ -1,9 +1,42 @@
-import React from 'react'
-import { useCollaborateur } from '../../../Contexts/CollaborateurContext'
+import React, { useEffect, useState } from "react";
+import { useCollaborateur } from "../../../Contexts/CollaborateurContext";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { inputStyle } from "../../../utils/Styles";
+import { ServiceCollabService } from "../../../Services/Collaborateur/ServiceCollabService";
+
 export default function EditService() {
-  const {setopenEditService}=useCollaborateur();
+  const { setopenEditService, idEditService, clicked, setclicked } =
+    useCollaborateur();
+  const [serviceValue, setServiceValue] = useState("");
+
+  useEffect(() => {
+    const fetchService = async () => {
+      try {
+        const res = await ServiceCollabService.getById(idEditService);
+        setServiceValue(res.service);
+      } catch (error) {
+        console.error("Erreur lors du chargement du service :", error);
+      }
+    };
+
+    if (idEditService) {
+      fetchService();
+    }
+  }, [idEditService]);
+
+  const handleUpdate = async () => {
+    try {
+      const data = {
+        id: idEditService,
+        service: serviceValue,
+      };
+      await ServiceCollabService.update(data);
+      setopenEditService(false);
+      setclicked(clicked + 1);
+    } catch (error) {
+      console.error("Erreur lors de la mise à jour :", error);
+    }
+  };
 
   return (
     <div
@@ -35,8 +68,14 @@ export default function EditService() {
         />
       </div>
       <div style={{ width: "95%", margin: "auto", marginTop: "40px" }}>
-        <input style={inputStyle} placeholder="Service" />
+        <input
+          style={inputStyle}
+          placeholder="Service"
+          value={serviceValue}
+          onChange={(e) => setServiceValue(e.target.value)}
+        />
         <button
+          onClick={handleUpdate}
           style={{
             width: "100%",
             textAlign: "center",

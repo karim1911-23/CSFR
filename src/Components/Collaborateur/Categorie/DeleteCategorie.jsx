@@ -1,8 +1,22 @@
 import React from "react";
 import { useCollaborateur } from "../../../Contexts/CollaborateurContext";
+import CancelIcon from "@mui/icons-material/Cancel";
+import { CategorieService } from "../../../Services/Collaborateur/CategorieService";
 
 export default function DeleteCategorie() {
-  const { setopenDeleteCategorie } = useCollaborateur();
+  const { setopenDeleteCategorie, idDeleteCategorie, clicked, setclicked } =
+    useCollaborateur();
+
+  const handleDelete = async () => {
+    try {
+      await CategorieService.delete(idDeleteCategorie);
+      setopenDeleteCategorie(false);
+      setclicked(clicked + 1);
+    } catch (error) {
+      console.error("Erreur lors de la suppression :", error);
+    }
+  };
+
   return (
     <div
       style={{
@@ -26,11 +40,14 @@ export default function DeleteCategorie() {
           margin: "auto",
         }}
       >
-        <p style={{ fontSize: "20px" }}> Confirmer la suppression</p>
+        <p style={{ fontSize: "20px" }}>Confirmer la suppression</p>
+        <CancelIcon
+          style={{ fontSize: "29px", cursor: "pointer" }}
+          onClick={() => setopenDeleteCategorie(false)}
+        />
       </div>
       <div style={{ width: "95%", margin: "auto", marginTop: "20px" }}>
         Êtes-vous sûr de vouloir supprimer cette Categorie{" "}
-        <strong>superviseur</strong> ?
         <div
           style={{
             width: "100%",
@@ -57,6 +74,7 @@ export default function DeleteCategorie() {
             Annuler
           </button>
           <button
+            onClick={handleDelete}
             style={{
               width: "45%",
               textAlign: "center",

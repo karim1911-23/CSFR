@@ -1,9 +1,43 @@
-import React from 'react'
-import { useCollaborateur } from '../../../Contexts/CollaborateurContext'
+import React, { useEffect, useState } from "react";
+import { useCollaborateur } from "../../../Contexts/CollaborateurContext";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { inputStyle } from "../../../utils/Styles";
+import { SiteService } from "../../../Services/Collaborateur/SiteService";
+
 export default function EditSite() {
-  const {setopenEditSite}=useCollaborateur()
+  const { setopenEditSite, idEditSite, clicked, setclicked } =
+    useCollaborateur();
+  const [siteValue, setSiteValue] = useState("");
+
+  useEffect(() => {
+    const fetchSite = async () => {
+      try {
+        const res = await SiteService.getById(idEditSite);
+        setSiteValue(res.site);
+      } catch (error) {
+        console.error("Erreur lors du chargement du site :", error);
+      }
+    };
+
+    if (idEditSite) {
+      fetchSite();
+    }
+  }, [idEditSite]);
+
+  const handleUpdate = async () => {
+    try {
+      const data = {
+        id: idEditSite,
+        site: siteValue,
+      };
+      await SiteService.update(data);
+      setopenEditSite(false);
+      setclicked(clicked + 1);
+    } catch (error) {
+      console.error("Erreur lors de la mise à jour :", error);
+    }
+  };
+
   return (
     <div
       style={{
@@ -34,8 +68,14 @@ export default function EditSite() {
         />
       </div>
       <div style={{ width: "95%", margin: "auto", marginTop: "40px" }}>
-        <input style={inputStyle} placeholder="Site" />
+        <input
+          style={inputStyle}
+          placeholder="Site"
+          value={siteValue}
+          onChange={(e) => setSiteValue(e.target.value)}
+        />
         <button
+          onClick={handleUpdate}
           style={{
             width: "100%",
             textAlign: "center",

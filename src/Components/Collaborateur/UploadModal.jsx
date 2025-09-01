@@ -6,11 +6,13 @@ import CancelIcon from "@mui/icons-material/Cancel";
 import { UploadExcel } from "../../Services/Collaborateur/UploadExcel";
 import axios from "axios";
 import { useCollaborateur } from "../../Contexts/CollaborateurContext";
+import { useToast } from "../../Contexts/ToastContext";
 export default function UploadModal({ setopenModalUpload }) {
   const { clicked, setclicked } = useCollaborateur();
   const [selectedFile, setSelectedFile] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
+  const { showHideToast } = useToast();
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
@@ -44,15 +46,19 @@ export default function UploadModal({ setopenModalUpload }) {
         }
       );
 
-      if (response.status === 200) {
-        console.log("Upload réussi");
-        setUploading(false);
-        setSelectedFile(null);
-        setclicked(clicked + 1);
-      }
+      console.log("Upload réussi");
+      setUploading(false);
+      setSelectedFile(null);
+      setopenModalUpload(false);
+      showHideToast("Importation terminer avec succes");
+      setclicked(clicked + 1);
     } catch (error) {
       console.error("Erreur lors de l'upload :", error);
       setUploading(false);
+      showHideToast(
+        "Erreur lors de l'importation ,fomat non respecter",
+        "error"
+      );
     }
   };
 
@@ -83,7 +89,7 @@ export default function UploadModal({ setopenModalUpload }) {
     <div
       style={{
         width: "430px",
-        height: "300px",
+        height: "330px",
         padding: "20px",
         position: "absolute",
         top: "50%",
@@ -114,6 +120,10 @@ export default function UploadModal({ setopenModalUpload }) {
 
       {/* Bouton de téléchargement du modèle */}
       <div style={{ marginTop: "10px" }}>
+        <p style={{ fontSize: "14px", color: "#6b7280", marginBottom: "5px" }}>
+          Veuillez suivre strictement le modèle pour éviter les erreurs à
+          l'importation.
+        </p>
         <button
           onClick={download}
           style={{

@@ -5,6 +5,7 @@ export class LoginService {
 
   static getHeader() {
     const token = sessionStorage.getItem("token");
+
     return {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
@@ -12,9 +13,6 @@ export class LoginService {
   }
 
   static async login(login) {
-    console.log("====================================");
-    console.log(login);
-    console.log("====================================");
     const res = await axios({
       url: this.urlApi + "auth/login",
       method: "POST",
@@ -25,10 +23,9 @@ export class LoginService {
 
   static async registre(registre) {
     const res = await axios({
-      url: this.urlApi + "auth/login",
+      url: this.urlApi + "auth/register",
       method: "POST",
       data: registre,
-      headers: this.getHeader(),
     });
     return res.data;
   }
@@ -69,12 +66,32 @@ export class LoginService {
     return res.data;
   }
 
-  static async update(info) {
+  static async update(id, info) {
     const res = await axios({
-      url: this.urlApi + `admin/update`,
+      url: this.urlApi + `admin/update/${id}`,
       method: "PUT",
       headers: this.getHeader(),
       data: info,
+    });
+    return res.data;
+  }
+
+  static async sendCode(email) {
+    const res = await axios({
+      url: this.urlApi + `api/admin/verification/send-code?email=${email}`,
+      method: "get",
+      headers: this.getHeader(),
+    });
+    return res.data;
+  }
+
+  static verifyCode(email, code) {
+    const res = axios({
+      url:
+        this.urlApi +
+        `api/admin/verification/verify-code?email=${email}&code=${code}`,
+      method: "post",
+      headers: this.getHeader(),
     });
     return res.data;
   }

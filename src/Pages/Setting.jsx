@@ -1,6 +1,7 @@
 import { ToggleButton, ToggleButtonGroup } from "@mui/material";
 import React, { useState } from "react";
 import Collaborateur from "../Components/Collaborateur/Collaborateur";
+import Vehicule from "../Components/Vehicule/Vehicule";
 
 export default function Setting() {
   const [alignment, setAlignment] = useState("Collaborateur");
@@ -63,11 +64,10 @@ export default function Setting() {
             <div
               style={{
                 width: "100%",
-                backgroundColor: "white",
               }}
             >
               {" "}
-              {alignment === "Vehicule" && <>vehi</>}
+              {alignment === "Vehicule" && <Vehicule/>}
             </div>
           </div>
         </div>

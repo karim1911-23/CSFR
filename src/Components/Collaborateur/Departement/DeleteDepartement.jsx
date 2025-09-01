@@ -1,8 +1,22 @@
 import React from "react";
 import { useCollaborateur } from "../../../Contexts/CollaborateurContext";
+import CancelIcon from "@mui/icons-material/Cancel";
+import { DepartementService } from "../../../Services/Collaborateur/DepartementService";
 
 export default function DeleteDepartement() {
-  const { setopenDeleteDepartement } = useCollaborateur();
+  const { setopenDeleteDepartement, idDeleteDepartement, clicked, setclicked } =
+    useCollaborateur();
+
+  const handleDelete = async () => {
+    try {
+      await DepartementService.delete(idDeleteDepartement);
+      setopenDeleteDepartement(false);
+      setclicked(clicked + 1);
+    } catch (error) {
+      console.error("Erreur lors de la suppression :", error);
+    }
+  };
+
   return (
     <div
       style={{
@@ -26,7 +40,11 @@ export default function DeleteDepartement() {
           margin: "auto",
         }}
       >
-        <p style={{ fontSize: "20px" }}> Confirmer la suppression</p>
+        <p style={{ fontSize: "20px" }}>Confirmer la suppression</p>
+        <CancelIcon
+          style={{ fontSize: "29px", cursor: "pointer" }}
+          onClick={() => setopenDeleteDepartement(false)}
+        />
       </div>
       <div style={{ width: "95%", margin: "auto", marginTop: "20px" }}>
         Êtes-vous sûr de vouloir supprimer cette Departement{" "}
@@ -57,6 +75,7 @@ export default function DeleteDepartement() {
             Annuler
           </button>
           <button
+            onClick={handleDelete}
             style={{
               width: "45%",
               textAlign: "center",

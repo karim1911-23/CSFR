@@ -4,11 +4,12 @@ const SuperviseurProvider = createContext();
 export default function SuperviseurContext({ children }) {
   const [openAdd, setOpenAdd] = useState(false);
   const [showSuperviseur, setshowSuperviseur] = useState(false);
-  const [showSuperviseurId, setshowSuperviseurId] = useState();
   const [editSuperviseur, seteditSuperviseur] = useState(false);
-  const [editSuperviseurId, seteditSuperviseurId] = useState();
   const [deleteSuperviseur, setdeleteSuperviseur] = useState(false);
+  const [editSuperviseurId, seteditSuperviseurId] = useState();
+  const [showSuperviseurId, setshowSuperviseurId] = useState();
   const [deleteSuperviseurId, setdeleteSuperviseurId] = useState();
+  const [clicked, setClicked] = useState(0);
   return (
     <SuperviseurProvider.Provider
       value={{
@@ -26,6 +27,8 @@ export default function SuperviseurContext({ children }) {
         editSuperviseurId,
         deleteSuperviseur,
         deleteSuperviseurId,
+        clicked,
+        setClicked,
       }}
     >
       {children}

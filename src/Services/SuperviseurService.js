@@ -1,19 +1,19 @@
 import axios from "axios";
 
 export class SuperviseurService {
-  static urlApi = process.env.apiUrl + "admin/api/superviseur";
+  static urlApi = process.env.REACT_APP_API_URL + "api/adminuser/superviseur";
 
   static getHeader() {
     const token = sessionStorage.getItem("token");
     return {
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${sessionStorage.getItem("token")}`,
       "Content-Type": "application/json",
     };
   }
 
   static async create(superviseur) {
     const res = await axios({
-      url: this.url + "/create",
+      url: this.urlApi + "/create",
       data: superviseur,
       method: "POST",
       headers: this.getHeader(),
@@ -23,7 +23,7 @@ export class SuperviseurService {
 
   static async update(superviseur) {
     const res = await axios({
-      url: this.url + "/update",
+      url: this.urlApi + "/update",
       data: superviseur,
       method: "PUT",
       headers: this.getHeader(),
@@ -33,8 +33,7 @@ export class SuperviseurService {
 
   static async delete(id) {
     const res = await axios({
-      url: this.url + `/${id}`,
-      data: superviseur,
+      url: this.urlApi + `/${id}`,
       method: "DELETE",
       headers: this.getHeader(),
     });
@@ -43,8 +42,7 @@ export class SuperviseurService {
 
   static async getById(id) {
     const res = await axios({
-      url: this.url + `/${id}`,
-      data: superviseur,
+      url: this.urlApi + `/${id}`,
       method: "GET",
       headers: this.getHeader(),
     });
@@ -53,8 +51,15 @@ export class SuperviseurService {
 
   static async getAll() {
     const res = await axios({
-      url: this.url + "/all",
-      data: superviseur,
+      url: this.urlApi + "/all",
+      method: "GET",
+      headers: this.getHeader(),
+    });
+    return res.data;
+  }
+  static async getcount() {
+    const res = await axios({
+      url: this.urlApi + "/count",
       method: "GET",
       headers: this.getHeader(),
     });

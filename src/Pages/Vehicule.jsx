@@ -1,146 +1,235 @@
 import React from "react";
-import BusinessIcon from "@mui/icons-material/Business";
-import AddIcon from "@mui/icons-material/Add";
-import FormatListBulletedIcon from "@mui/icons-material/FormatListBulleted";
-import TableSuperviseur from "../Components/Superviseur/TableSuperviseur";
-import TableClient from "../Components/Client/TableClient";
+import {
+  Box,
+  Button,
+  Container,
+  Paper,
+  Typography,
+  useTheme,
+  TextField,
+  InputAdornment,
+  Modal,
+} from "@mui/material";
+import {
+  LocalShipping as VehicleIcon,
+  Add as AddIcon,
+  FormatListBulleted as ListIcon,
+  Search as SearchIcon,
+} from "@mui/icons-material";
+import { useVehiculePage } from "../Contexts/VehiculePageContexte";
+import NewVehicule from "../Components/VehiculePage/NewVehicule";
+import VehiculeModal from "../Components/VehiculePage/VehiculeModal";
+import TableVehicule from "../Components/VehiculePage/TableVehicule";
+import UploadVehicule from "../Components/VehiculePage/UploadVehicule";
+
+// Icône Excel SVG
+const ExcelIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+    <polyline points="14 2 14 8 20 8" />
+    <path d="M8 13v4" />
+    <path d="M12 13v4" />
+    <path d="M16 13v4" />
+    <path d="M8 17h8" />
+  </svg>
+);
 
 export default function Vehicule() {
-  const handleOpen = () => {
-    // Ouvre un modal ou autre logique
-    console.log("Ajouter client");
-  };
+  const theme = useTheme();
+  const {
+    openAddVehicule,
+    setOpenAddVehicule,
+    searchvehicule,
+    setsearchVehicule,
+    uploadvehicule,
+    setuploadVehicule,
+  } = useVehiculePage();
 
   return (
-    <div style={{ width: "100%", height: "100%" }}>
-      {/* En-tête */}
-      <div
-        style={{
-          width: "100%",
+    <Container maxWidth="xl" sx={{ py: 3 }}>
+      {/* Modal pour ajouter un véhicule */}
+      <Modal
+        open={openAddVehicule}
+        onClose={() => setOpenAddVehicule(false)}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <Box
+          sx={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            width: 800,
+          }}
+        >
+          <NewVehicule />
+        </Box>
+      </Modal>
+
+      <Modal open={uploadvehicule} onClose={() => setuploadVehicule(false)}>
+        <UploadVehicule />
+      </Modal>
+
+      <VehiculeModal />
+
+      {/* En-tête de page */}
+      <Box
+        sx={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          mb: 4,
+          [theme.breakpoints.down("sm")]: {
+            flexDirection: "column",
+            alignItems: "flex-start",
+          },
         }}
       >
-        <div style={{ display: "flex", alignItems: "center" }}>
-          <BusinessIcon
-            style={{
-              fontSize: "37px",
-              marginLeft: "30px",
-              marginRight: "20px",
-              marginTop: "15px",
-              color: "#740909",
+        <Box sx={{ display: "flex", alignItems: "center" }}>
+          <VehicleIcon
+            sx={{
+              fontSize: 30,
+              mr: 1,
+              ml: 4,
+              color: "#414652",
             }}
           />
-          <p
-            style={{
-              fontSize: "28px",
-              marginTop: "15px",
+          <Typography
+            variant="h4"
+            component="h1"
+            sx={{
               fontWeight: 600,
+              color: "#414652",
+              fontSize: "25px",
             }}
           >
-            Gestion des Vehicules
-          </p>
-        </div>
-      </div>
+            Gestion des Véhicules
+          </Typography>
+        </Box>
 
-      {/* Contenu principal */}
-      <div
-        style={{
-          width: "95%",
-          margin: "auto",
-          height: "470px",
-          marginTop: "30px",
-          borderTopLeftRadius: "10px",
-          borderTopRightRadius: "10px",
-          boxShadow: "13px 10px 20px 12px rgba(0, 0, 0, 0.2)",
+        <Button
+          onClick={() => setuploadVehicule(true)}
+          variant="contained"
+          startIcon={<ExcelIcon />}
+          sx={{
+            backgroundColor: "#217346",
+            color: "white",
+            "&:hover": {
+              backgroundColor: "#1a5f38",
+            },
+            [theme.breakpoints.down("sm")]: {
+              mt: 2,
+              width: "100%",
+            },
+          }}
+        >
+          Importer via Excel
+        </Button>
+      </Box>
+
+      {/* Carte principale */}
+      <Paper
+        elevation={3}
+        sx={{
+          borderRadius: 2,
+          overflow: "hidden",
+          mb: 3,
         }}
       >
-        {/* Header de section */}
-        <div
-          style={{
-            background: "linear-gradient(to right, #0271e0,#7193b5)",
-            width: "100%",
-            borderTopLeftRadius: "10px",
-            borderTopRightRadius: "10px",
+        {/* En-tête de section */}
+        <Box
+          sx={{
+            backgroundColor: "#414652",
+            py: 2,
+            px: 3,
+            display: "flex",
+            flexDirection: { xs: "column", sm: "row" },
+            alignItems: { xs: "flex-start", sm: "center" },
+            justifyContent: "space-between",
+            gap: 2,
           }}
         >
-          <div
-            style={{
-              width: "100%",
-              height: "60px",
+          <Box sx={{ display: "flex", alignItems: "center", color: "white" }}>
+            <ListIcon sx={{ mr: 1.5 }} />
+            <Typography variant="h6" sx={{ fontWeight: 500 }}>
+              Liste des Véhicules
+            </Typography>
+          </Box>
+
+          <Box
+            sx={{
               display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
+              gap: 2,
+              width: { xs: "100%", sm: "auto" },
+              flexDirection: { xs: "column", sm: "row" },
             }}
           >
-            {/* Titre */}
-            <div
-              style={{ display: "flex", alignItems: "center", color: "white" }}
-            >
-              <FormatListBulletedIcon
-                style={{ marginLeft: "20px", fontSize: "24px" }}
-              />
-              <p
-                style={{
-                  fontSize: "20px",
-                  marginLeft: "20px",
-                  fontWeight: 400,
-                }}
-              >
-                Liste des Vehicules
-              </p>
-            </div>
-
-            {/* Barre de recherche */}
-            <input
-              style={{
-                width: "200px",
-                height: "60%",
-                marginLeft: "auto",
-                marginRight: "10px",
-                border: "1px solid #adadad",
-                outline: "none",
-                padding: "10px",
-                borderRadius: "4px",
-                fontSize: "15px",
+            <TextField
+              placeholder="Rechercher..."
+              size="small"
+              sx={{
+                backgroundColor: "rgba(255,255,255,0.2)",
+                borderRadius: 1,
+                "& .MuiOutlinedInput-root": {
+                  color: "white",
+                  "& fieldset": {
+                    border: "none",
+                  },
+                  "& input::placeholder": {
+                    color: "rgba(255,255,255,0.7)",
+                  },
+                },
+                [theme.breakpoints.down("sm")]: {
+                  width: "100%",
+                },
               }}
-              placeholder="Rechercher ..."
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon sx={{ color: "rgba(255,255,255,0.7)" }} />
+                  </InputAdornment>
+                ),
+              }}
+              value={searchvehicule}
+              onChange={(e) => setsearchVehicule(e.target.value)}
             />
 
-            {/* Bouton Ajouter */}
-            <button
-              style={{
-                width: "100px",
-                height: "60%",
-                marginRight: "20px",
+            <Button
+              variant="contained"
+              startIcon={<AddIcon />}
+              onClick={() => setOpenAddVehicule(true)}
+              sx={{
                 backgroundColor: "white",
-                borderRadius: "3px",
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "5px",
+                color: theme.palette.primary.main,
+                "&:hover": {
+                  backgroundColor: "rgba(255,255,255,0.9)",
+                },
+                [theme.breakpoints.down("sm")]: {
+                  width: "100%",
+                },
               }}
-              onClick={handleOpen}
             >
-              <AddIcon /> Ajouter
-            </button>
-          </div>
-        </div>
+              Ajouter
+            </Button>
+          </Box>
+        </Box>
 
-        {/* Table */}
-        <div
-          style={{
-            backgroundColor: "green",
-            width: "97%",
-            margin: "auto",
-            marginTop: "20px",
-          }}
-        >
-          <TableClient />
-        </div>
-      </div>
-    </div>
+        {/* Tableau */}
+        <Box sx={{ p: 3 }}>
+          <TableVehicule />
+        </Box>
+      </Paper>
+    </Container>
   );
 }

@@ -1,71 +1,64 @@
 import { Avatar, Modal } from "@mui/material";
-import { deepOrange, deepPurple } from "@mui/material/colors";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { styleInputProfile } from "../../utils/Styles";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import CodeVerificationModal from "./CodeVerificationModal";
 import { extract } from "../../utils/extractName";
+import { useToast } from "../../Contexts/ToastContext";
+
 export default function Profile() {
   const [showPwd, setShowPwd] = useState(true);
   const [showConfirmPwd, setShowConfirmPwd] = useState(true);
   const [openModalCode, setopenModalCode] = useState(false);
-  const [pwd, setPwd] = useState(true);
-  const [confirmPwd, setConfirmPwd] = useState(true);
+  const [pwd, setPwd] = useState("");
+  const [confirmPwd, setConfirmPwd] = useState("");
+  const [email, setemail] = useState(sessionStorage.getItem("email"));
+
   const { nom, prenom, initialNom, initialPrenom } = extract(
     sessionStorage.getItem("username")
   );
-  const [form, setForm] = useState({
-    nom: nom,
-    prenom: prenom,
-    email: "",
-  });
+  const [form, setForm] = useState({ nom: nom, prenom: prenom });
+  const { showHideToast } = useToast();
 
-  useEffect(() => {
-    const fixedEmailDomain = "@gmail.com";
-    const newEmail = `${form.nom
-      .split(" ")
-      .join(".")
-      .toLowerCase()}${form.prenom
-      .split(" ")
-      .join(".")
-      .toLowerCase()}${fixedEmailDomain}`;
-    setForm({ ...form, email: newEmail });
-  }, [form.nom, form.prenom]);
-
-
-
-  function valider() {
-    
+  async function valider() {
+    if (pwd && pwd !== confirmPwd) {
+      showHideToast("Les mots de passe ne correspondent pas", "error");
+      return;
+    }
+    setopenModalCode(true);
   }
 
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "400px",
-        display: "flex",
-      }}
-    >
+    <div style={{ width: "100%", height: "440px", display: "flex" }}>
+      {/* ✅ Modal avec CodeVerification */}
       <Modal open={openModalCode} onClose={() => setopenModalCode(false)}>
         <div>
-          <CodeVerificationModal setopenModalCode={setopenModalCode} />
+          <CodeVerificationModal
+            form={form}
+            pwd={pwd}
+            confirmPwd={confirmPwd}
+            email={email}
+            setopenModalCode={setopenModalCode}
+          />
         </div>
       </Modal>
+
+      {/* ✅ Partie Avatar */}
       <div
         style={{
           width: "30%",
-          height: "430px",
+          height: "440px",
           display: "flex",
           justifyContent: "center",
-          backgroundColor: "#397e7f",
+          backgroundColor: "#414652",
           alignItems: "center",
           border: "1px solid #7d8787",
         }}
       >
         <Avatar
           sx={{
-            bgcolor: "#489ea0",
+            bgcolor: "#414652",
             width: "180px",
             height: "180px",
             fontSize: "38px",
@@ -75,6 +68,8 @@ export default function Profile() {
           {initialNom + initialPrenom}
         </Avatar>
       </div>
+
+      {/* ✅ Partie Formulaire */}
       <div style={{ width: "70%", height: "360px", position: "relative" }}>
         <input
           style={styleInputProfile}
@@ -91,9 +86,11 @@ export default function Profile() {
         <input
           style={styleInputProfile}
           placeholder="Email"
-          value={form.email}
-          disabled
+          value={email}
+          onChange={(e) => setemail(e.target.value)}
         />
+
+        {/* Mot de passe */}
         <input
           style={styleInputProfile}
           placeholder="Mot de passe"
@@ -101,26 +98,29 @@ export default function Profile() {
           value={pwd}
           onChange={(e) => setPwd(e.target.value)}
         />
-        <VisibilityIcon
-          onClick={() => setShowPwd(!showPwd)}
-          style={{
-            display: showPwd ? "block" : "none",
-            cursor: "pointer",
-            position: "absolute",
-            top: 260,
-            right: 40,
-          }}
-        />
-        <VisibilityOffIcon
-          onClick={() => setShowPwd(!showPwd)}
-          style={{
-            position: "absolute",
-            right: 40,
-            top: 260,
-            display: !showPwd ? "block" : "none",
-            cursor: "pointer",
-          }}
-        />
+        {showPwd ? (
+          <VisibilityIcon
+            onClick={() => setShowPwd(!showPwd)}
+            style={{
+              cursor: "pointer",
+              position: "absolute",
+              top: 260,
+              right: 40,
+            }}
+          />
+        ) : (
+          <VisibilityOffIcon
+            onClick={() => setShowPwd(!showPwd)}
+            style={{
+              cursor: "pointer",
+              position: "absolute",
+              top: 260,
+              right: 40,
+            }}
+          />
+        )}
+
+        {/* Confirmation Mot de passe */}
         <input
           style={styleInputProfile}
           placeholder="Confirmer Mot de passe"
@@ -128,44 +128,44 @@ export default function Profile() {
           value={confirmPwd}
           onChange={(e) => setConfirmPwd(e.target.value)}
         />
-        <VisibilityIcon
-          onClick={() => setShowConfirmPwd(!showConfirmPwd)}
-          style={{
-            display: showConfirmPwd ? "block" : "none",
-            cursor: "pointer",
-            position: "absolute",
-            top: 330,
-            right: 40,
-          }}
-        />
-        <VisibilityOffIcon
-          onClick={() => setShowConfirmPwd(!showConfirmPwd)}
-          style={{
-            position: "absolute",
-            right: 40,
-            top: 330,
-            display: !showConfirmPwd ? "block" : "none",
-            cursor: "pointer",
-          }}
-        />
+        {showConfirmPwd ? (
+          <VisibilityIcon
+            onClick={() => setShowConfirmPwd(!showConfirmPwd)}
+            style={{
+              cursor: "pointer",
+              position: "absolute",
+              top: 330,
+              right: 40,
+            }}
+          />
+        ) : (
+          <VisibilityOffIcon
+            onClick={() => setShowConfirmPwd(!showConfirmPwd)}
+            style={{
+              cursor: "pointer",
+              position: "absolute",
+              top: 330,
+              right: 40,
+            }}
+          />
+        )}
+
+        {/* Bouton */}
         <button
           style={{
             width: "90%",
             marginLeft: "22px",
             height: "43px",
             textAlign: "center",
-            backgroundColor: "#345e5f",
+            backgroundColor: "#414652",
             color: "white",
             marginTop: "20px",
             borderRadius: "3px",
             border: 0,
           }}
-          onClick={() => {
-            valider();
-            setopenModalCode(!openModalCode);
-          }}
+          onClick={valider}
         >
-          Valider
+          Confirmer
         </button>
       </div>
     </div>

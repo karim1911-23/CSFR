@@ -34,7 +34,7 @@ export class ActiviteService {
   static async delete(id) {
     const res = await axios({
       method: "DELETE",
-      url: this.urlApi + `${id}`,
+      url: this.urlApi + `/${id}`,
       headers: this.getHeader(),
     });
     return res.data;
@@ -43,7 +43,7 @@ export class ActiviteService {
   static async getById(id) {
     const res = await axios({
       method: "GET",
-      url: this.urlApi + `${id}`,
+      url: this.urlApi + `/${id}`,
       headers: this.getHeader(),
     });
     return res.data;
@@ -53,6 +53,14 @@ export class ActiviteService {
     const res = await axios({
       method: "GET",
       url: this.urlApi + "/all",
+      headers: this.getHeader(),
+    });
+    return res.data;
+  }
+  static async getcount() {
+    const res = await axios({
+      method: "GET",
+      url: this.urlApi + "/count",
       headers: this.getHeader(),
     });
     return res.data;

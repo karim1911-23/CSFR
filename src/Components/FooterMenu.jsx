@@ -1,9 +1,19 @@
 import React from "react";
 import LogoutIcon from "@mui/icons-material/Logout";
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useNavigate } from "react-router-dom";
 import { Avatar } from "@mui/material";
 import { deepOrange } from "@mui/material/colors";
 export default function FooterMenu() {
+    const navigate = useNavigate();
+
+   function logout() {
+     sessionStorage.removeItem("token");
+     sessionStorage.removeItem("username");
+     sessionStorage.removeItem("email");
+     sessionStorage.removeItem("name");
+     sessionStorage.removeItem("plainPassword");
+     navigate("/login");
+   }
   return (
     <div>
       <div
@@ -45,38 +55,39 @@ export default function FooterMenu() {
           }}
         ></div>
       </div>
-        <button
+      <button
+        style={{
+          width: "90%",
+          display: "flex",
+          position: "absolute",
+          left: 10,
+          bottom: 16,
+          height: "40px",
+          borderRadius: "5px",
+          border: "1px solid #5f6063",
+          color: "white",
+          backgroundColor: "#2a1e1e",
+        }}
+        onClick={logout}
+      >
+        <LogoutIcon
           style={{
-            width: "90%",
-            display: "flex",
-            position: "absolute",
-            left: 10,
-            bottom: 16,
-            height: "40px",
-            borderRadius: "5px",
-            border: "1px solid #9b1717",
-            color: "white",
-            backgroundColor: "#2a1e1e",
+            marginTop: "12px",
+            fontSize: "18px",
+            marginLeft: "20px",
+          }}
+        />
+        <p
+          style={{
+            fontSize: "14px",
+            marginTop: "8px",
+            marginLeft: "20px",
+            fontWeight: 500,
           }}
         >
-          <LogoutIcon
-            style={{
-              marginTop: "12px",
-              fontSize: "18px",
-              marginLeft: "27px",
-            }}
-          />
-          <p
-            style={{
-              fontSize: "14px",
-              marginTop: "8px",
-              marginLeft: "20px",
-              fontWeight: 500,
-            }}
-          >
-            Deconnexion
-          </p>
-        </button>
+          Deconnexion
+        </p>
+      </button>
     </div>
   );
 }
